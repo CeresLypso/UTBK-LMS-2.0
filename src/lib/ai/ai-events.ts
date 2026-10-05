@@ -8,8 +8,12 @@ export const AI_INSTINCT_CLOSE_EVENT_NAME = 'snbt_close_ai_instinct';
 export interface OpenAiInstinctDetail {
   mode?: AiMode;
   question?: AiQuestionContext;
+  questionContext?: AiQuestionContext;
   prompt?: string;
   autoSend?: boolean;
+  autoTriggerPrompt?: string;
+  targetUniversity?: string;
+  targetMajor?: string;
 }
 
 /**

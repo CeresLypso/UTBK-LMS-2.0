@@ -1,230 +1,151 @@
 import React from "react";
 import Link from "next/link";
-import {
-  GraduationCap,
-  Sparkles,
-  BookOpen,
-  Trophy,
-  HelpCircle,
-  ShieldCheck,
-  Zap,
-  Target,
-  ExternalLink,
-} from "lucide-react";
+import { GraduationCap, ExternalLink, ShieldCheck, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-900 text-slate-300">
-      {/* Top Banner / Tip of the day */}
-      <div className="border-b border-slate-800 bg-slate-950/60 py-4 px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-amber-400">
-            <Zap className="h-4 w-4 shrink-0 fill-amber-400" />
-            <span className="font-semibold uppercase tracking-wider text-amber-300">
-              Tips UTBK Hari Ini:
-            </span>
-            <span className="text-slate-300">
-              Sistem IRT memberi bobot lebih tinggi pada soal sulit yang dijawab benar. Jangan lewatkan soal penalaran tingkat tinggi!
-            </span>
+    <footer className="bg-[#001f35] text-slate-300 border-t-4 border-[#f4b41a]">
+      {/* Upper Footer: Academic Links & Information */}
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Column 1: Institutional Identity */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#002b49] border-2 border-[#f4b41a]">
+                <GraduationCap className="h-6 w-6 text-[#f4b41a]" />
+              </div>
+              <div>
+                <h3 className="font-serif font-black text-white text-base tracking-wide">
+                  PORTAL SNBT
+                </h3>
+                <p className="text-[11px] text-slate-400">
+                  Pusat Pembelajaran Masuk PTN
+                </p>
+              </div>
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Platform pembelajaran dan simulasi ujian berbasis Item Response Theory (IRT) terstandar untuk persiapan Seleksi Nasional Berdasarkan Tes (SNBT) ke universitas negeri unggulan di Indonesia.
+            </p>
+            <div className="flex items-center gap-2 text-[11px] text-[#f4b41a] font-semibold">
+              <ShieldCheck className="h-4 w-4" />
+              <span>Standar Kurikulum Resmi SNPMB</span>
+            </div>
           </div>
-          <Link
-            href="/materi"
-            className="flex items-center gap-1 font-semibold text-blue-400 hover:text-blue-300 hover:underline shrink-0"
-          >
-            <span>Pelajari Rumus IRT</span>
-            <ExternalLink className="h-3 w-3" />
-          </Link>
+
+          {/* Column 2: 7 Subtes SNBT */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-slate-700 pb-2">
+              7 Subtes Resmi SNBT
+            </h4>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <Link href="/materi/pu" className="hover:text-[#f4b41a] transition-colors">
+                  • Penalaran Umum (PU)
+                </Link>
+              </li>
+              <li>
+                <Link href="/materi/pbm" className="hover:text-[#f4b41a] transition-colors">
+                  • Pemahaman Bacaan & Menulis (PBM)
+                </Link>
+              </li>
+              <li>
+                <Link href="/materi/ppu" className="hover:text-[#f4b41a] transition-colors">
+                  • Pengetahuan & Pemahaman Umum (PPU)
+                </Link>
+              </li>
+              <li>
+                <Link href="/materi/pk" className="hover:text-[#f4b41a] transition-colors">
+                  • Pengetahuan Kuantitatif (PK)
+                </Link>
+              </li>
+              <li>
+                <Link href="/materi/lbi" className="hover:text-[#f4b41a] transition-colors">
+                  • Literasi Bahasa Indonesia (LBI)
+                </Link>
+              </li>
+              <li>
+                <Link href="/materi/lbe" className="hover:text-[#f4b41a] transition-colors">
+                  • Literasi Bahasa Inggris (LBE)
+                </Link>
+              </li>
+              <li>
+                <Link href="/materi/pm" className="hover:text-[#f4b41a] transition-colors">
+                  • Penalaran Matematika (PM)
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Layanan Akademik */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-slate-700 pb-2">
+              Layanan & Fasilitas
+            </h4>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <Link href="/dashboard" className="hover:text-[#f4b41a] transition-colors">
+                  • Dashboard Target Kelolosan PTN
+                </Link>
+              </li>
+              <li>
+                <Link href="/bank-soal" className="hover:text-[#f4b41a] transition-colors">
+                  • Bank Soal HOTS & Pembahasan KaTeX
+                </Link>
+              </li>
+              <li>
+                <Link href="/tryout" className="hover:text-[#f4b41a] transition-colors">
+                  • Simulasi CBT Berwaktu Resmi
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-instinct" className="hover:text-[#f4b41a] transition-colors">
+                  • Asistensi Nalar Sokratik
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://snpmb.bppp.kemdikbud.go.id"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#f4b41a] transition-colors flex items-center gap-1 text-slate-400"
+                >
+                  <span>• Informasi Resmi SNPMB</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Kontak & Informasi */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-slate-700 pb-2">
+              Sekretariat & Bantuan
+            </h4>
+            <div className="space-y-2.5 text-xs text-slate-400">
+              <div className="flex items-start gap-2">
+                <MapPin className="h-4 w-4 text-[#f4b41a] shrink-0 mt-0.5" />
+                <span>Gedung Pusat Pembelajaran Akademik, Kampus UI Depok, Jawa Barat 16424</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-[#f4b41a] shrink-0" />
+                <span>akademik@snbt-juara.ac.id</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-[#f4b41a] shrink-0" />
+                <span>(021) 786-7222 (Ext. Akademik)</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
-          {/* Brand Info */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-500/30">
-                <GraduationCap className="h-6 w-6" />
-              </div>
-              <div>
-                <span className="text-xl font-bold tracking-tight text-white">
-                  SNBT Juara
-                </span>
-                <span className="ml-2 rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-blue-400 border border-blue-500/30">
-                  Platform UTBK 2025
-                </span>
-              </div>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Platform belajar persiapan SNBT UTBK nomor satu di Indonesia. Dilengkapi materi komprehensif 7 Subtes, bank soal berbobot IRT, simulasi tryout berwaktu real-time, dan asisten AI Instinct cerdas.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2 text-xs">
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-800 px-3 py-1 font-medium text-slate-300 border border-slate-700">
-                <Target className="h-3.5 w-3.5 text-red-400" /> Target PTN Top 10
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-800 px-3 py-1 font-medium text-slate-300 border border-slate-700">
-                <Sparkles className="h-3.5 w-3.5 text-violet-400" /> AI Mentor 24/7
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-slate-800 px-3 py-1 font-medium text-slate-300 border border-slate-700">
-                <Trophy className="h-3.5 w-3.5 text-amber-400" /> Standar BPPP Kemdikbud
-              </span>
-            </div>
-          </div>
-
-          {/* 7 Subtes Nav */}
-          <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-white">
-              7 Subtes Resmi
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/materi?subtest=pu"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Penalaran Umum (PU)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/materi?subtest=pbm"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Pemahaman Bacaan & Menulis (PBM)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/materi?subtest=ppu"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Pengetahuan & Pemahaman Umum (PPU)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/materi?subtest=pk"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Pengetahuan Kuantitatif (PK)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/materi?subtest=lit-indo"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Literasi Bhs Indonesia
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/materi?subtest=lit-ing"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Literasi Bhs Inggris
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/materi?subtest=pm"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Penalaran Matematika (PM)
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Fitur Utama */}
-          <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-white">
-              Fitur Unggulan
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/dashboard"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Dashboard Siswa & Analitik
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/bank-soal"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Bank Soal HOTS & Pembahasan
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/tryout"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Simulasi Try Out Realistis
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/ai-instinct"
-                  className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors"
-                >
-                  AI Instinct (Bedah Soal Cepat)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/dashboard"
-                  className="text-slate-400 hover:text-white transition-colors"
-                >
-                  Kalkulator Peluang Lolos PTN
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* PTN Favorit & Komunitas */}
-          <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-white">
-              Target Universitas
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-              <li className="flex items-center justify-between">
-                <span>Universitas Indonesia (UI)</span>
-                <span className="text-xs font-semibold text-blue-400">720+</span>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>Institut Teknologi Bandung (ITB)</span>
-                <span className="text-xs font-semibold text-blue-400">735+</span>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>Universitas Gadjah Mada (UGM)</span>
-                <span className="text-xs font-semibold text-blue-400">715+</span>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>Institut Teknologi Sepuluh Nopember</span>
-                <span className="text-xs font-semibold text-blue-400">690+</span>
-              </li>
-              <li className="flex items-center justify-between">
-                <span>Universitas Airlangga (UNAIR)</span>
-                <span className="text-xs font-semibold text-blue-400">695+</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-12 border-t border-slate-800 pt-8 sm:flex sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-500">
-            &copy; {new Date().getFullYear()} SNBT Juara. Hak Cipta Dilindungi. Dikembangkan untuk pejuang PTN Indonesia.
+      {/* Lower Footer: Copyright & Legal */}
+      <div className="bg-[#001728] border-t border-slate-800 py-4 px-4 text-center text-xs text-slate-500">
+        <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-2">
+          <p>© 2026 Portal SNBT UTBK. Hak Cipta Dilindungi Undang-Undang.</p>
+          <p className="text-[11px] text-slate-500">
+            Terinspirasi dari standar keunggulan akademik Fakultas Teknik Universitas Indonesia (FTUI).
           </p>
-          <div className="mt-4 flex items-center gap-6 sm:mt-0 text-xs text-slate-500">
-            <span className="hover:text-slate-400 cursor-pointer">Panduan Resmi UTBK</span>
-            <span>•</span>
-            <span className="hover:text-slate-400 cursor-pointer">Kebijakan Privasi</span>
-            <span>•</span>
-            <span className="hover:text-slate-400 cursor-pointer">Syarat & Ketentuan</span>
-          </div>
         </div>
       </div>
     </footer>
