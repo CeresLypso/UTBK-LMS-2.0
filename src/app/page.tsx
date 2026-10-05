@@ -23,67 +23,118 @@ const TOP_PTN = [
     name: "Universitas Indonesia",
     abbr: "UI",
     location: "Depok, Jawa Barat",
+    imageUrl: "/images/universities/ui.jpg",
     color: "from-amber-400 to-yellow-500",
     badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
     targetScore: "725+",
     popularMajor: "Kedokteran, Ilmu Komputer, Hukum",
     competitiveness: "Sangat Ketat (1:45)",
     logoInitials: "UI",
+    ranking: "#1 Nasional • Top 200 Dunia",
   },
   {
     name: "Institut Teknologi Bandung",
     abbr: "ITB",
     location: "Bandung, Jawa Barat",
+    imageUrl: "/images/universities/itb.jpg",
     color: "from-blue-600 to-indigo-700",
     badgeBg: "bg-blue-100 text-blue-900 border-blue-300",
     targetScore: "740+",
     popularMajor: "STEI, FTI, SBM, FTTM",
     competitiveness: "Sangat Ketat (1:48)",
     logoInitials: "ITB",
+    ranking: "#2 Nasional • Top Engineering",
   },
   {
     name: "Universitas Gadjah Mada",
     abbr: "UGM",
     location: "Sleman, D.I. Yogyakarta",
+    imageUrl: "/images/universities/ugm.jpg",
     color: "from-emerald-600 to-teal-700",
     badgeBg: "bg-emerald-100 text-emerald-900 border-emerald-300",
     targetScore: "715+",
     popularMajor: "Kedokteran, Psikologi, Teknik Sipil",
     competitiveness: "Sangat Ketat (1:42)",
     logoInitials: "UGM",
+    ranking: "#3 Nasional • Kampus Kerakyatan",
   },
   {
     name: "Universitas Airlangga",
     abbr: "UNAIR",
     location: "Surabaya, Jawa Timur",
+    imageUrl: "/images/universities/unair.jpg",
     color: "from-yellow-500 to-amber-600",
     badgeBg: "bg-amber-100 text-amber-900 border-amber-300",
     targetScore: "695+",
     popularMajor: "Kedokteran, Farmasi, Manajemen",
     competitiveness: "Ketat (1:35)",
     logoInitials: "UNAIR",
+    ranking: "#4 Nasional • Top Medical",
   },
   {
     name: "Institut Teknologi Sepuluh Nopember",
     abbr: "ITS",
     location: "Surabaya, Jawa Timur",
+    imageUrl: "/images/universities/its.jpg",
     color: "from-cyan-600 to-blue-700",
     badgeBg: "bg-cyan-100 text-cyan-900 border-cyan-300",
     targetScore: "690+",
     popularMajor: "Teknik Informatika, Sistem Informasi",
     competitiveness: "Ketat (1:32)",
     logoInitials: "ITS",
+    ranking: "#6 Nasional • Robotika & AI",
+  },
+  {
+    name: "IPB University",
+    abbr: "IPB",
+    location: "Bogor, Jawa Barat",
+    imageUrl: "/images/universities/ipb.jpg",
+    color: "from-emerald-600 to-green-700",
+    badgeBg: "bg-emerald-100 text-emerald-900 border-emerald-300",
+    targetScore: "690+",
+    popularMajor: "Ilmu Komputer, Agribisnis, Kedokteran Hewan",
+    competitiveness: "Ketat (1:34)",
+    logoInitials: "IPB",
+    ranking: "#5 Nasional • Inovasi Unggul",
+  },
+  {
+    name: "Universitas Diponegoro",
+    abbr: "UNDIP",
+    location: "Semarang, Jawa Tengah",
+    imageUrl: "/images/universities/undip.jpg",
+    color: "from-sky-600 to-indigo-700",
+    badgeBg: "bg-sky-100 text-sky-900 border-sky-300",
+    targetScore: "685+",
+    popularMajor: "Hukum, Manajemen, Kedokteran",
+    competitiveness: "Ketat (1:30)",
+    logoInitials: "UNDIP",
+    ranking: "#7 Nasional • Riset Unggul",
   },
   {
     name: "Universitas Padjadjaran",
     abbr: "UNPAD",
     location: "Jatinangor, Jawa Barat",
+    imageUrl: "/images/universities/unpad.jpg",
     color: "from-purple-600 to-indigo-700",
     badgeBg: "bg-purple-100 text-purple-900 border-purple-300",
     targetScore: "680+",
     popularMajor: "Hubungan Internasional, Kedokteran Gigi",
     competitiveness: "Ketat (1:30)",
     logoInitials: "UNPAD",
+    ranking: "#8 Nasional • Favorit Saintek & Soshum",
+  },
+  {
+    name: "Universitas Brawijaya",
+    abbr: "UB",
+    location: "Malang, Jawa Timur",
+    imageUrl: "/images/universities/ub.jpg",
+    color: "from-blue-700 to-amber-600",
+    badgeBg: "bg-blue-100 text-blue-900 border-blue-300",
+    targetScore: "680+",
+    popularMajor: "Kedokteran, Ilmu Hukum, Manajemen",
+    competitiveness: "Ketat (1:32)",
+    logoInitials: "UB",
+    ranking: "#9 Nasional • Kampus Terbanyak Pendaftar",
   },
 ];
 
@@ -340,61 +391,86 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {TOP_PTN.map((ptn) => (
               <div
                 key={ptn.abbr}
-                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 hover:-translate-y-1"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm hover:shadow-2xl hover:border-blue-400 transition-all duration-300 hover:-translate-y-1.5"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
+                {/* Real Campus Image Header */}
+                <div className="relative h-48 w-full overflow-hidden bg-slate-900">
+                  <img
+                    src={ptn.imageUrl}
+                    alt={ptn.name}
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-110 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+                  
+                  {/* Top Badges */}
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                    <span className="rounded-full bg-slate-900/80 backdrop-blur-md px-2.5 py-1 text-[11px] font-bold text-amber-300 border border-amber-400/30 shadow-xs">
+                      ★ {ptn.ranking}
+                    </span>
+                    <span className="rounded-full bg-emerald-500/90 backdrop-blur-md px-2 py-0.5 text-[10px] font-extrabold text-white uppercase tracking-wider">
+                      Akreditasi Unggul
+                    </span>
+                  </div>
+
+                  {/* Bottom Image Info */}
+                  <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                    <div className="flex items-center gap-2.5">
                       <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${ptn.color} text-white font-extrabold text-base shadow-sm`}
+                        className={`flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${ptn.color} text-white font-black text-sm shadow-lg ring-2 ring-white/90`}
                       >
                         {ptn.logoInitials}
                       </div>
                       <div>
-                        <h3 className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                        <h3 className="font-extrabold text-white text-base leading-tight drop-shadow-md">
                           {ptn.name}
                         </h3>
-                        <p className="text-xs text-slate-500">{ptn.location}</p>
+                        <p className="text-[11px] font-medium text-slate-200 flex items-center gap-1 mt-0.5">
+                          <span>📍</span> {ptn.location}
+                        </p>
                       </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 pt-4 border-t border-slate-100 space-y-2.5 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-slate-500">Target Skor Aman IRT:</span>
-                      <span className="font-extrabold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
-                        {ptn.targetScore}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-slate-500">Tingkat Persaingan:</span>
-                      <span className="font-semibold text-slate-700">
-                        {ptn.competitiveness}
-                      </span>
-                    </div>
-                    <div className="pt-1">
-                      <span className="text-slate-500 block mb-1">
-                        Jurusan Favorit:
-                      </span>
-                      <span className="text-slate-800 font-medium bg-slate-50 p-2 rounded block border border-slate-100">
-                        {ptn.popularMajor}
-                      </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100">
-                  <Link
-                    href={`/dashboard?ptn=${ptn.abbr}`}
-                    className="flex items-center justify-between text-xs font-bold text-blue-600 group-hover:text-blue-700"
-                  >
-                    <span>Simulasikan Peluang Lolos</span>
-                    <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div className="space-y-3 text-xs">
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-blue-50/60 border border-blue-100">
+                      <span className="text-slate-600 font-semibold">Target Skor Aman IRT:</span>
+                      <span className="font-black text-blue-700 text-sm bg-white px-2.5 py-0.5 rounded-md shadow-2xs border border-blue-200">
+                        {ptn.targetScore}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between px-1">
+                      <span className="text-slate-500 font-medium">Tingkat Persaingan:</span>
+                      <span className="font-bold text-slate-800">
+                        {ptn.competitiveness}
+                      </span>
+                    </div>
+
+                    <div className="pt-1">
+                      <span className="text-slate-500 font-medium block mb-1">
+                        Jurusan Favorit & Paling Diminati:
+                      </span>
+                      <span className="text-slate-800 font-semibold bg-slate-50 p-2.5 rounded-lg block border border-slate-100 leading-relaxed">
+                        {ptn.popularMajor}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-slate-100">
+                    <Link
+                      href={`/dashboard?ptn=${ptn.abbr}`}
+                      className="flex items-center justify-between text-xs font-bold text-blue-600 group-hover:text-blue-700 bg-blue-50/40 group-hover:bg-blue-50 px-3 py-2 rounded-lg transition-colors"
+                    >
+                      <span>Simulasikan Target di Dashboard</span>
+                      <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}

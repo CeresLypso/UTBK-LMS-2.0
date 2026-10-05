@@ -31,6 +31,10 @@ interface PTNTarget {
   passingScore: number;
   competitiveness: string;
   color: string;
+  imageUrl: string;
+  location: string;
+  ranking: string;
+  tag: string;
 }
 
 const PTN_OPTIONS: PTNTarget[] = [
@@ -42,6 +46,10 @@ const PTN_OPTIONS: PTNTarget[] = [
     passingScore: 755,
     competitiveness: "1 : 52 (Sangat Ketat)",
     color: "from-amber-500 to-yellow-600",
+    imageUrl: "/images/universities/ui.jpg",
+    location: "Depok, Jawa Barat",
+    ranking: "#1 Nasional • Top 200 QS WUR",
+    tag: "Jaket Kuning",
   },
   {
     id: "itb-stei",
@@ -51,6 +59,10 @@ const PTN_OPTIONS: PTNTarget[] = [
     passingScore: 748,
     competitiveness: "1 : 48 (Sangat Ketat)",
     color: "from-blue-600 to-indigo-700",
+    imageUrl: "/images/universities/itb.jpg",
+    location: "Bandung, Jawa Barat",
+    ranking: "#2 Nasional • Top Engineering",
+    tag: "Kampus Ganesha",
   },
   {
     id: "ugm-fk",
@@ -60,6 +72,10 @@ const PTN_OPTIONS: PTNTarget[] = [
     passingScore: 740,
     competitiveness: "1 : 45 (Sangat Ketat)",
     color: "from-emerald-600 to-teal-700",
+    imageUrl: "/images/universities/ugm.jpg",
+    location: "Sleman, D.I. Yogyakarta",
+    ranking: "#3 Nasional • Kampus Kerakyatan",
+    tag: "Bulaksumur",
   },
   {
     id: "unair-fk",
@@ -69,6 +85,10 @@ const PTN_OPTIONS: PTNTarget[] = [
     passingScore: 720,
     competitiveness: "1 : 38 (Ketat)",
     color: "from-yellow-500 to-amber-600",
+    imageUrl: "/images/universities/unair.jpg",
+    location: "Surabaya, Jawa Timur",
+    ranking: "#4 Nasional • Excellence with Morality",
+    tag: "Ksatria Airlangga",
   },
   {
     id: "its-if",
@@ -78,6 +98,23 @@ const PTN_OPTIONS: PTNTarget[] = [
     passingScore: 710,
     competitiveness: "1 : 35 (Ketat)",
     color: "from-cyan-600 to-blue-700",
+    imageUrl: "/images/universities/its.jpg",
+    location: "Surabaya, Jawa Timur",
+    ranking: "#6 Nasional • Robotika & Teknologi Terapan",
+    tag: "Sepuluh Nopember",
+  },
+  {
+    id: "ipb-ilkom",
+    name: "IPB University",
+    abbr: "IPB",
+    major: "Ilmu Komputer",
+    passingScore: 705,
+    competitiveness: "1 : 34 (Ketat)",
+    color: "from-emerald-600 to-green-700",
+    imageUrl: "/images/universities/ipb.jpg",
+    location: "Bogor, Jawa Barat",
+    ranking: "#5 Nasional • Kampus Inovasi Unggul",
+    tag: "Dramaga Campus",
   },
   {
     id: "undip-fh",
@@ -87,6 +124,10 @@ const PTN_OPTIONS: PTNTarget[] = [
     passingScore: 680,
     competitiveness: "1 : 28 (Sedang)",
     color: "from-sky-600 to-indigo-600",
+    imageUrl: "/images/universities/undip.jpg",
+    location: "Semarang, Jawa Tengah",
+    ranking: "#7 Nasional • Riset Unggul",
+    tag: "Pangeran Diponegoro",
   },
   {
     id: "unpad-hi",
@@ -96,6 +137,23 @@ const PTN_OPTIONS: PTNTarget[] = [
     passingScore: 685,
     competitiveness: "1 : 30 (Ketat)",
     color: "from-purple-600 to-pink-600",
+    imageUrl: "/images/universities/unpad.jpg",
+    location: "Sumedang / Bandung, Jawa Barat",
+    ranking: "#8 Nasional • Favorit Saintek & Soshum",
+    tag: "Jatinangor",
+  },
+  {
+    id: "ub-kedokteran",
+    name: "Universitas Brawijaya",
+    abbr: "UB",
+    major: "Pendidikan Dokter",
+    passingScore: 715,
+    competitiveness: "1 : 36 (Ketat)",
+    color: "from-blue-700 to-amber-600",
+    imageUrl: "/images/universities/ub.jpg",
+    location: "Malang, Jawa Timur",
+    ranking: "#9 Nasional • Kampus Terbanyak Pendaftar",
+    tag: "Ksatria Brawijaya",
   },
 ];
 
@@ -390,25 +448,163 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* TOP PTN INTERACTIVE SHOWCASE GALLERY */}
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                Universitas Top di Indonesia
+              </span>
+            </div>
+            <h2 className="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Galeri Kampus & Target Impianmu
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500">
+              Pilih universitas target di bawah untuk mensimulasikan ambang batas lolos dan kesiapan skormu.
+            </p>
+          </div>
+          <div className="text-xs text-slate-600 bg-slate-100 px-3.5 py-2 rounded-xl font-medium border border-slate-200 self-start sm:self-auto">
+            🎯 Target Aktif: <strong className="text-blue-700 font-bold">{selectedPtn.name} ({selectedPtn.abbr})</strong>
+          </div>
+        </div>
+
+        {/* Responsive Grid of University Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PTN_OPTIONS.map((ptn) => {
+            const isSelected = ptn.id === selectedPtnId;
+            return (
+              <div
+                key={ptn.id}
+                onClick={() => setSelectedPtnId(ptn.id)}
+                className={cn(
+                  "group relative cursor-pointer overflow-hidden rounded-2xl border bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl",
+                  isSelected
+                    ? "border-blue-600 ring-4 ring-blue-500/20 shadow-md"
+                    : "border-slate-200/90 hover:border-blue-300"
+                )}
+              >
+                {/* Real Campus Photo Container */}
+                <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                  <img
+                    src={ptn.imageUrl}
+                    alt={ptn.name}
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-110 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+                  
+                  {/* Top Badges */}
+                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between">
+                    <span className="rounded-full bg-slate-900/80 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold text-amber-300 border border-amber-400/30 shadow-xs">
+                      ★ {ptn.ranking}
+                    </span>
+                    {isSelected && (
+                      <span className="rounded-full bg-blue-600 px-2.5 py-0.5 text-[10px] font-black text-white shadow-md">
+                        ✓ Target Aktif
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Campus Name Overlay */}
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-end justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div
+                        className={cn(
+                          "flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br text-white font-black text-xs shadow-md ring-2 ring-white/90",
+                          ptn.color
+                        )}
+                      >
+                        {ptn.abbr}
+                      </div>
+                      <div>
+                        <h3 className="font-extrabold text-white text-sm leading-tight drop-shadow-md">
+                          {ptn.name}
+                        </h3>
+                        <p className="text-[10px] text-slate-200 font-medium mt-0.5">📍 {ptn.location}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-4 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-500 font-medium">Jurusan Favorit:</span>
+                    <span className="font-bold text-slate-800 text-right truncate max-w-[170px]">
+                      {ptn.major}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1 border-t border-slate-100">
+                    <span className="text-slate-500 font-medium">Passing Grade Aman:</span>
+                    <span className="font-black text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200">
+                      {ptn.passingScore}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between text-[11px] pt-1">
+                    <span className="text-slate-400">Keketatan: {ptn.competitiveness}</span>
+                    <span className={cn("font-bold", isSelected ? "text-blue-600" : "text-slate-500 group-hover:text-blue-600")}>
+                      {isSelected ? "Sedang Dipilih" : "Pilih Kampus Ini &rarr;"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       {/* TARGET PTN SELECTOR & DETAILED PROGRESS BAR */}
       <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+        {/* Selected Campus Hero Banner */}
+        <div className="relative h-40 w-full rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-900">
+          <img
+            src={selectedPtn.imageUrl}
+            alt={selectedPtn.name}
+            className="h-full w-full object-cover opacity-90 transition-all duration-700"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/70 to-transparent" />
+          <div className="absolute inset-0 p-5 sm:p-6 flex flex-col justify-between text-white">
+            <div className="flex items-center justify-between">
+              <span className="rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-xs font-bold text-amber-300 border border-white/20">
+                ★ {selectedPtn.ranking}
+              </span>
+              <span className="text-xs text-slate-200 font-semibold bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full">
+                📍 {selectedPtn.location}
+              </span>
+            </div>
+            <div>
+              <span className="text-xs font-semibold text-blue-300 uppercase tracking-wider">
+                Target Kampus Utama Kamu:
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-black text-white drop-shadow-md">
+                {selectedPtn.name} ({selectedPtn.abbr})
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-200 font-medium mt-0.5">
+                Program Studi: <strong>{selectedPtn.major}</strong> • Passing Grade Target: <strong className="text-amber-300">{selectedPtn.passingScore}</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2">
               <Target className="h-5 w-5 text-blue-600" />
               <h2 className="text-lg font-bold text-slate-900">
-                Simulator Target Kampus & Ambang Batas Lolos
+                Simulator Ambang Batas Kelolosan
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Pilih perguruan tinggi tujuanmu untuk melihat kesiapan skor dan rekomendasi belajar.
+              Bandingkan skor prediksimu dengan passing grade resmi jurusan pilihan.
             </p>
           </div>
 
           {/* PTN Dropdown Selector */}
           <div className="flex items-center gap-2">
             <label htmlFor="ptn-select" className="text-xs font-semibold text-slate-600 whitespace-nowrap">
-              Target PTN:
+              Ganti Cepat:
             </label>
             <select
               id="ptn-select"
